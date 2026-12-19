@@ -90,6 +90,52 @@
       <div class="outer">
         <section id="main">
   
+    <article id="post-local-llm-coding-agent-pitfalls" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
+  <div class="article-meta">
+    <a href="/2026/12/19/local-llm-coding-agent-pitfalls/" class="article-date">
+  <time class="dt-published" datetime="2026-12-19T13:30:00.000Z" itemprop="datePublished">2026-12-19</time>
+</a>
+    
+  </div>
+  <div class="article-inner">
+    
+    
+      <header class="article-header">
+        
+  
+    <h1 itemprop="name">
+      <a class="p-name article-title" href="/2026/12/19/local-llm-coding-agent-pitfalls/">本地跑 Ollama + MLX 接 Coding Agent：假卡死与空转排查记录</a>
+    </h1>
+  
+
+      </header>
+    
+    <div class="e-content article-entry" itemprop="articleBody">
+      
+        <blockquote>
+<p>实测环境：Apple M4 Max &#x2F; 128 GB 统一内存，Ollama 0.32.15 与 0.33（MLX 后端），模型为 Ollama 官方 tag <code>qwen3.8:27b-mlx</code>（底层架构元数据 <code>qwen3_5</code>，27.8B，nvfp4 量化，权重约 18 GB）。客户端先后使用 DSH（<code>@deepseek-ai/dsh</code>）与 <code>pi</code>（<code>@earendil-works/pi-coding-agent</code>）。文中数据来自本机会话日志、受控接口实测与请求抓包。</p>
+</blockquote>
+<p>在 Apple Silicon Mac 上用 Ollama 跑 27B 级别的 MLX 模型再接 Coding Agent，我先后在两套基于 <code>pi-ai</code> 的本地客户端里踩过两轮坑：一轮是写文件时界面几分钟零输出，接着反复报错重试；另一轮是明明关了思考模式，单步还是要等好几分钟，甚至跑了一小时看起来一直在读文件。</p>
+<p>把会话日志、Ollama 服务端日志和实际发出的 HTTP 请求包逐段对齐之后，发现这些现象背后并不是同一个原因，而是<strong>推理引擎的缓冲与卸载机制</strong>、<strong>Agent 客户端的超时与协议字段适配</strong>、以及 <strong>27B 模型在长上下文下的行为退化</strong>叠加在一起。</p>
+<p>这篇按实际排查的时间线，记录这两轮定位到的根因、验证方法和改法，并把已实测结果和未复测估算分开写清。只覆盖单机 Apple Silicon + Ollama + OpenAI 兼容接口的 Coding Agent 场景，不讨论云端 API 调优。</p>
+        
+      
+    </div>
+    <footer class="article-footer">
+      <a data-url="https://blog.aiyi.space/2026/12/19/local-llm-coding-agent-pitfalls/" data-id="cmxugpsln0007z7vqdi8s0ljw" data-title="本地跑 Ollama + MLX 接 Coding Agent：假卡死与空转排查记录" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      
+      
+      
+  <ul class="article-tag-list" itemprop="keywords"><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/AI-Agent/" rel="tag">AI Agent</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/MLX/" rel="tag">MLX</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/Ollama/" rel="tag">Ollama</a></li><li class="article-tag-list-item"><a class="article-tag-list-link" href="/tags/%E6%9C%AC%E5%9C%B0%E6%A8%A1%E5%9E%8B/" rel="tag">本地模型</a></li></ul>
+
+    </footer>
+  </div>
+  
+</article>
+
+
+
+  
     <article id="post-wechat-browser-login" class="h-entry article article-type-post" itemprop="blogPost" itemscope itemtype="https://schema.org/BlogPosting">
   <div class="article-meta">
     <a href="/2026/11/20/wechat-browser-login/" class="article-date">
@@ -120,7 +166,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://blog.aiyi.space/2026/11/20/wechat-browser-login/" data-id="cmwpvv7wc000b0kvqfhjye3pl" data-title="微信浏览器快捷登录：按流程拆解" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="https://blog.aiyi.space/2026/11/20/wechat-browser-login/" data-id="cmxugpsln000bz7vq07tpceyn" data-title="微信浏览器快捷登录：按流程拆解" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -163,7 +209,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://blog.aiyi.space/2026/07/23/The-Third-Pillar-of-the-AI-Age/" data-id="cmwpvv7wb00060kvqfpjo76e4" data-title="The Third Pillar of the AI Age" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="https://blog.aiyi.space/2026/07/23/The-Third-Pillar-of-the-AI-Age/" data-id="cmxugpslm0006z7vq8ahvaai0" data-title="The Third Pillar of the AI Age" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -213,7 +259,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://blog.aiyi.space/2026/07/13/%E6%8A%8A%E4%BC%A0%E7%BB%9F-SaaS-%E6%9C%8D%E5%8A%A1%E6%8E%A5%E5%85%A5-MCP%EF%BC%9A%E4%B8%80%E4%BB%BD%E5%8F%AF%E4%BB%A5%E7%85%A7%E7%9D%80%E5%81%9A%E7%9A%84%E5%AE%9E%E6%93%8D%E6%95%99%E7%A8%8B/" data-id="cmwpvv7we001l0kvqbruihm53" data-title="把传统 SaaS 服务接入 MCP：一份可以照着做的实操教程" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="https://blog.aiyi.space/2026/07/13/%E6%8A%8A%E4%BC%A0%E7%BB%9F-SaaS-%E6%9C%8D%E5%8A%A1%E6%8E%A5%E5%85%A5-MCP%EF%BC%9A%E4%B8%80%E4%BB%BD%E5%8F%AF%E4%BB%A5%E7%85%A7%E7%9D%80%E5%81%9A%E7%9A%84%E5%AE%9E%E6%93%8D%E6%95%99%E7%A8%8B/" data-id="cmxugpslq001uz7vqd48511uf" data-title="把传统 SaaS 服务接入 MCP：一份可以照着做的实操教程" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -258,7 +304,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://blog.aiyi.space/2025/04/13/Windows%E5%86%85%E6%A0%B8%E9%A9%B1%E5%8A%A8%E7%AD%BE%E5%90%8D%E6%B5%81%E7%A8%8B/" data-id="cmwpvv7wb00070kvq0crlft96" data-title="Windows内核驱动签名流程" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="https://blog.aiyi.space/2025/04/13/Windows%E5%86%85%E6%A0%B8%E9%A9%B1%E5%8A%A8%E7%AD%BE%E5%90%8D%E6%B5%81%E7%A8%8B/" data-id="cmxugpsln0008z7vq91850jlb" data-title="Windows内核驱动签名流程" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -301,7 +347,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://blog.aiyi.space/2025/02/05/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8AI%E5%B7%A5%E5%85%B7/" data-id="cmwpvv7we001k0kvq63ha223a" data-title="如何使用 AI 工具" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="https://blog.aiyi.space/2025/02/05/%E5%A6%82%E4%BD%95%E4%BD%BF%E7%94%A8AI%E5%B7%A5%E5%85%B7/" data-id="cmxugpslq001tz7vqg9cfhzqy" data-title="如何使用 AI 工具" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -346,7 +392,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://blog.aiyi.space/2025/01/17/Android-%E6%8A%93%E5%8C%85/" data-id="cmwpvv7w900010kvq4n9nfync" data-title="Android 抓包" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="https://blog.aiyi.space/2025/01/17/Android-%E6%8A%93%E5%8C%85/" data-id="cmxugpsll0001z7vqgj0l1d6h" data-title="Android 抓包" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -391,7 +437,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://blog.aiyi.space/2023/07/25/Mac-Quicklook%E5%BC%80%E5%8F%91/" data-id="cmwpvv7wa00030kvqhbdd4391" data-title="Mac Quicklook开发" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="https://blog.aiyi.space/2023/07/25/Mac-Quicklook%E5%BC%80%E5%8F%91/" data-id="cmxugpslm0003z7vq5bum8g9i" data-title="Mac Quicklook开发" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -440,7 +486,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://blog.aiyi.space/2023/06/15/windows-preview/" data-id="cmwpvv7wc000c0kvq4vqr9mvj" data-title="windows下的Quicklook" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="https://blog.aiyi.space/2023/06/15/windows-preview/" data-id="cmxugpslo000fz7vq1fhfbfw6" data-title="windows下的Quicklook" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -488,7 +534,7 @@
       
     </div>
     <footer class="article-footer">
-      <a data-url="https://blog.aiyi.space/2023/06/13/nodejs-addon/" data-id="cmwpvv7wc00080kvq7jl28dgp" data-title="Nodejs addon开发" class="article-share-link"><span class="fa fa-share">Share</span></a>
+      <a data-url="https://blog.aiyi.space/2023/06/13/nodejs-addon/" data-id="cmxugpsln000cz7vqaris7and" data-title="Nodejs addon开发" class="article-share-link"><span class="fa fa-share">Share</span></a>
       
       
       
@@ -544,9 +590,7 @@
 
 <script src="/js/dark-mode.js"></script>
 
-
-<script src="/js/mermaid-init.js"></script>
-
+<script src="/js/mermaid-init.js?v=20261121-2"></script>
 
 
 

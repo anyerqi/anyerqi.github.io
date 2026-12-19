@@ -265,20 +265,29 @@ body {
   font-weight: bold;
 }
 .article-entry pre.mermaid-diagram {
-  background: transparent;
+  background: #fff;
   border: 0;
   -webkit-box-shadow: none;
   box-shadow: none;
   overflow-x: auto;
-  text-align: center;
+  -webkit-overflow-scrolling: touch;
+  text-align: left;
+  padding: 1em;
+  border-radius: 4px;
 }
 .article-entry pre.mermaid-diagram code.mermaid {
   display: block;
   white-space: normal;
+  background: transparent;
+  padding: 0;
 }
 .article-entry pre.mermaid-diagram code.mermaid svg {
+  display: block;
   height: auto;
-  max-width: 100%;
+  width: auto;
+  max-width: none;
+  min-width: 900px;
+  margin: 0 auto;
 }
 #header {
   height: 300px;
